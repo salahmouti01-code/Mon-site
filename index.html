@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOROCCO | Kingdom of Light</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Montserrat:wght@200;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C1272D;--green:#006233;--gold:#C5A059;--bg:#F4EFE6;--bg-up:#EBE5D9;--bg-card:#FFFFFF;--text:#1A1714;--text-sec:#6B6358;--text-muted:#9E9589;--border:rgba(0,0,0,.05);--border-h:rgba(193,39,45,.12);--ease:all .5s cubic-bezier(.19,1,.22,1);--shadow:0 1px 8px rgba(0,0,0,.04),0 4px 20px rgba(0,0,0,.03);--shadow-h:0 12px 40px rgba(0,0,0,.09)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Montserrat',sans-serif;overflow:hidden}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:9999999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .7s ease,visibility 0s .7s}
+#loader.hide{opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s 0s}
+.ld-r{width:48px;height:48px;position:relative}
+.ld-r span{position:absolute;inset:0;border:2px solid transparent;border-radius:50%}
+.ld-r span:nth-child(1){border-top-color:var(--red);animation:ls 1s linear infinite}
+.ld-r span:nth-child(2){inset:5px;border-right-color:var(--green);animation:ls 1.5s linear infinite reverse}
+.ld-r span:nth-child(3){inset:10px;border-bottom-color:var(--gold);animation:ls 2s linear infinite}
+@keyframes ls{to{transform:rotate(360deg)}}
+.ld-t{font-family:'Cinzel',serif;color:var(--text-muted);font-size:.55rem;letter-spacing:6px;margin-top:26px;text-transform:uppercase;animation:lp 1.5s ease infinite}
+@keyframes lp{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* CURSOR */
+#cdot{width:8px;height:8px;background:var(--red);position:fixed;border-radius:50%;pointer-events:none;z-index:9999998;box-shadow:0 0 8px rgba(193,39,45,.4);transition:transform .12s ease}
+#cring{width:36px;height:36px;border:1px solid rgba(26,23,20,.15);position:fixed;border-radius:50%;pointer-events:none;z-index:9999997;transition:width .3s,height .3s,border-color .3s,opacity .3s;opacity:0;transform:translate(-50%,-50%)}
+#cring.vis{opacity:1}
+#cring.big{width:52px;height:52px;border-color:rgba(193,39,45,.3)}
+
+/* CURTAIN */
+#curtain{position:fixed;inset:0;background:var(--red);z-index:99998;transform:scaleX(0);transform-origin:left;pointer-events:none}
+#curtain.in{animation:cI .3s cubic-bezier(.77,0,.175,1) forwards}
+#curtain.out{animation:cO .3s cubic-bezier(.77,0,.175,1) forwards}
+@keyframes cI{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes cO{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;padding:18px 50px;display:flex;justify-content:space-between;align-items:center;z-index:100000;background:rgba(244,239,230,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-l{display:flex;align-items:center;gap:18px}
+.logo{font-family:'Cinzel',serif;font-size:1.3rem;color:var(--red);letter-spacing:5px;font-weight:900;cursor:default;user-select:none}
+.nav-cr{font-family:'Cinzel',serif;font-size:.5rem;color:var(--gold);letter-spacing:3px;border:1px solid var(--gold);padding:4px 12px;opacity:.85}
+.nav-links{display:flex;gap:3px}
+.nav-links a{text-decoration:none;color:var(--text-sec);font-size:.63rem;text-transform:uppercase;letter-spacing:2px;font-weight:600;cursor:pointer;transition:var(--ease);padding:8px 13px;border:1px solid transparent;border-radius:2px}
+.nav-links a:hover,.nav-links a.on{color:var(--red);border-color:var(--border-h);background:rgba(193,39,45,.04)}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px;z-index:100001}
+.ham span{width:22px;height:2px;background:var(--red);transition:var(--ease);display:block}
+
+/* SIDE DOTS */
+.sdots{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:100000;display:flex;flex-direction:column;gap:12px}
+.sdot{width:8px;height:8px;border:1px solid rgba(0,0,0,.12);border-radius:50%;cursor:pointer;position:relative;transition:var(--ease)}
+.sdot.on{background:var(--red);border-color:var(--red);box-shadow:0 0 8px rgba(193,39,45,.25)}
+.sdot:hover:not(.on){border-color:var(--red);transform:scale(1.3)}
+.sdot-l{position:absolute;right:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.5rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);opacity:0;transition:opacity .2s;pointer-events:none;background:var(--bg);padding:2px 6px}
+.sdot:hover .sdot-l{opacity:1}
+
+/* PAGES */
+.page{position:fixed;top:0;left:0;width:100%;height:100vh;overflow-y:auto;overflow-x:hidden;background:var(--bg);visibility:hidden;opacity:0;pointer-events:none;transition:opacity .4s ease,visibility 0s .4s;z-index:1}
+.page.on{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .4s ease,visibility 0s 0s;z-index:2}
+.page::-webkit-scrollbar{width:3px}
+.page::-webkit-scrollbar-thumb{background:rgba(0,0,0,.1);border-radius:2px}
+.pi{padding:140px 8% 80px}
+
+/* HOME */
+#home{padding:0}
+.home-hero{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 8%;position:relative;background:linear-gradient(180deg,rgba(26,23,20,.2)0%,rgba(26,23,20,.6)55%,rgba(26,23,20,.92)100%),url('https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?w=1920&auto=format&fit=crop') center/cover no-repeat;background-attachment:fixed}
+.hero-sub{letter-spacing:8px;color:var(--gold);font-size:.65rem;font-weight:600;text-transform:uppercase;animation:up 1s .4s both}
+#home h1{font-family:'Cinzel',serif;font-size:clamp(2.5rem,6vw,5rem);color:#fff;margin:14px 0;line-height:1.1;animation:up 1s .6s both}
+#home h1 span{color:var(--gold)}
+.hline{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:12px auto 24px;animation:up 1s .8s both}
+.hero-desc{max-width:460px;color:rgba(255,255,255,.7);font-size:.88rem;line-height:1.9;font-weight:200;animation:up 1s 1s both}
+.btn-m{padding:15px 46px;background:var(--red);color:#fff;border:none;font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:3px;cursor:pointer;position:relative;overflow:hidden;margin-top:34px;animation:up 1s 1.2s both;transition:box-shadow .5s ease}
+.btn-m::before{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.19,1,.22,1)}
+.btn-m:hover::before{transform:scaleX(1)}
+.btn-m span{position:relative;z-index:1}
+.btn-m:hover{box-shadow:0 12px 35px rgba(193,39,45,.3)}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* STATS */
+.home-stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg-card);border-bottom:1px solid var(--border)}
+.stat{padding:34px 16px;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Cinzel',serif;font-size:clamp(1.5rem,3vw,2.2rem);color:var(--red);font-weight:700}
+.stat-n em{font-style:normal;opacity:.4;font-weight:400;font-size:.7em}
+.stat-l{display:block;color:var(--text-muted);font-size:.55rem;letter-spacing:2.5px;text-transform:uppercase;margin-top:5px}
+
+/* MARQUEE */
+.home-mq{padding:13px 0;overflow:hidden;background:var(--bg-up);border-bottom:1px solid var(--border)}
+.mq-track{display:inline-flex;white-space:nowrap;animation:mqS 40s linear infinite}
+.mq-track span{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:4px;text-transform:uppercase;color:var(--text-muted);padding:0 26px}
+.mq-track span b{color:var(--gold);font-weight:400}
+@keyframes mqS{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* CREDIT SECTION */
+.home-credit{text-align:center;padding:56px 20px;background:var(--bg)}
+.hc-star{font-size:1.1rem;color:var(--gold);margin-bottom:14px}
+.hc-label{font-size:.55rem;letter-spacing:5px;color:var(--text-muted);text-transform:uppercase;margin-bottom:14px}
+.hc-names{font-family:'Cinzel',serif;font-size:clamp(1.4rem,3vw,2.4rem);color:var(--text);letter-spacing:8px;font-weight:700}
+.hc-amp{color:var(--gold);font-weight:400;margin:0 10px;font-style:italic}
+.hc-line{width:50px;height:1px;background:var(--gold);margin:22px auto 0}
+
+/* FOOTER */
+.home-ft{padding:24px 8%;text-align:center;border-top:1px solid var(--border);position:relative}
+.home-ft p{font-size:.5rem;color:var(--text-muted);letter-spacing:3px;text-transform:uppercase}
+
+/* QR CODE */
+.qr-float{position:absolute;bottom:18px;right:28px;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:10;opacity:.55;transition:opacity .4s ease;cursor:default}
+.qr-float:hover{opacity:1}
+.qr-float-label{font-size:.42rem;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted);font-weight:600}
+.qr-float-img{width:72px;height:72px;border-radius:4px;border:1px solid var(--border);background:var(--bg-card);padding:5px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+
+/* SECTION HEADERS */
+.stitle{font-family:'Cinzel',serif;font-size:clamp(1.6rem,3.5vw,2.5rem);text-align:center;margin-bottom:8px;color:var(--text)}
+.sline{width:45px;height:1px;background:var(--gold);margin:0 auto 14px}
+.ssub{text-align:center;color:var(--text-muted);font-size:.6rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:1200px;margin:0 auto}
+
+/* CARDS */
+.card{background:var(--bg-card);box-shadow:var(--shadow);overflow:hidden;position:relative;cursor:pointer;will-change:transform;transform-style:preserve-3d;opacity:0;transform:translateY(35px);border-radius:2px}
+.card.vis{opacity:1;transform:translateY(0);transition:opacity .6s ease,transform .6s ease,box-shadow .5s ease}
+.card:hover{box-shadow:var(--shadow-h)}
+.card::after{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--red),var(--gold),var(--green));transform:scaleX(0);transform-origin:left;transition:transform .5s ease;z-index:5}
+.card:hover::after{transform:scaleX(1)}
+.card::before{content:'EXPLORE';position:absolute;bottom:0;left:0;right:0;padding:10px;background:linear-gradient(transparent,rgba(255,255,255,.9));color:var(--text-muted);font-size:.48rem;letter-spacing:3px;text-transform:uppercase;text-align:center;opacity:0;transition:opacity .3s;z-index:5}
+.card:hover::before{opacity:1}
+.card-img{position:relative;overflow:hidden;height:250px}
+.card-img img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.92) saturate(.95);transition:filter .5s ease,transform .6s ease}
+.card:hover .card-img img{filter:brightness(1) saturate(1.05);transform:scale(1.04)}
+.card-img-fb{width:100%;height:250px;display:flex;align-items:center;justify-content:center;background:var(--bg-up);color:var(--text-muted);font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:3px;text-transform:uppercase}
+.card-body{padding:20px}
+.card h3{font-family:'Cinzel',serif;color:var(--red);font-size:1.05rem;margin-bottom:7px;letter-spacing:.5px}
+.card p{font-size:.8rem;line-height:1.8;color:var(--text-sec);font-weight:200}
+
+/* ══════ MORPH — CLIP-PATH ══════ */
+.morph-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100001;opacity:0;pointer-events:none;transition:opacity .35s ease;cursor:pointer;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.morph-bg.on{opacity:1;pointer-events:auto}
+.morph-wrap{position:fixed;inset:0;z-index:100002;overflow:hidden;pointer-events:none;clip-path:inset(100%);will-change:clip-path}
+.morph-wrap.on{pointer-events:auto}
+
+.morph-imgbg{position:absolute;inset:-50px;overflow:hidden;z-index:0}
+.morph-imgbg img{width:calc(100% + 100px);height:calc(100% + 100px);object-fit:cover;filter:blur(35px) brightness(.3) saturate(.7);opacity:0;transition:opacity .8s ease;transform:scale(1.05);animation:kb 25s ease-in-out infinite alternate}
+.morph-imgbg img.ok{opacity:1}
+@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.15)}}
+
+.morph-prog{position:absolute;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--red),var(--gold),var(--green));z-index:20;width:0%;pointer-events:none}
+
+.morph-close{position:absolute;top:20px;left:20px;z-index:15;background:rgba(0,0,0,.4);color:#fff;border:1px solid rgba(255,255,255,.12);padding:9px 20px;cursor:pointer;font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;backdrop-filter:blur(8px);opacity:0;transition:opacity .3s,background .3s}
+.morph-close:hover{background:rgba(193,39,45,.6)}
+.morph-close.show{opacity:1}
+
+.morph-scroll{position:relative;z-index:1;height:100vh;overflow-y:auto;overflow-x:hidden}
+.morph-scroll::-webkit-scrollbar{width:3px}
+.morph-scroll::-webkit-scrollbar-track{background:transparent}
+.morph-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:2px}
+
+.morph-htext{min-height:48vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 8% 50px;position:relative}
+.morph-htext::after{content:'';position:absolute;bottom:0;left:0;right:0;height:130px;background:linear-gradient(transparent,rgba(15,13,11,.88));pointer-events:none;z-index:1}
+.mh-title{font-family:'Cinzel',serif;font-size:clamp(2rem,5vw,3.5rem);color:#fff;margin-bottom:8px;position:relative;z-index:2}
+.mh-sub{font-family:'Cinzel',serif;font-size:.72rem;color:var(--gold);letter-spacing:3px;text-transform:uppercase;position:relative;z-index:2}
+
+.morph-glass{background:rgba(15,13,11,.82);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-radius:28px 28px 0 0;margin-top:-55px;position:relative;z-index:2;padding:44px 8% 80px}
+
+.d-line{width:40px;height:1px;background:linear-gradient(90deg,var(--red),var(--gold));margin-bottom:22px}
+.d-intro{color:#A09888;font-size:.86rem;line-height:1.9;font-weight:200;margin-bottom:36px;max-width:660px}
+.d-sec{font-family:'Cinzel',serif;font-size:.78rem;color:#706860;letter-spacing:4px;text-transform:uppercase;margin-bottom:22px}
+
+.ts{margin-bottom:36px}
+.ts-vp{overflow:hidden;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.03);border-radius:2px}
+.ts-track{display:flex;transition:transform .6s cubic-bezier(.19,1,.22,1)}
+.ts-slide{min-width:100%;padding:28px 32px;display:flex;gap:26px;align-items:flex-start}
+.ts-year{font-family:'Cinzel',serif;font-size:clamp(1.6rem,4vw,3rem);color:#2DAA5E;line-height:1;white-space:nowrap;flex-shrink:0;min-width:120px;opacity:.85}
+.ts-yline{width:30px;height:1px;background:var(--red);margin:10px 0 14px;flex-shrink:0}
+.ts-txt{color:#A09888;font-size:.83rem;line-height:1.9;font-weight:200;padding-top:6px}
+.ts-ctrls{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.ts-btn{padding:8px 20px;background:transparent;color:#A09888;border:1px solid rgba(255,255,255,.08);cursor:pointer;font-family:'Cinzel',serif;font-size:.52rem;letter-spacing:2px;text-transform:uppercase;transition:var(--ease);border-radius:2px}
+.ts-btn:hover:not(:disabled){color:var(--gold);border-color:rgba(197,160,89,.3);background:rgba(197,160,89,.05)}
+.ts-btn:disabled{opacity:.2;cursor:default}
+.ts-dots{display:flex;gap:5px}
+.ts-dot{width:7px;height:7px;border:1px solid rgba(255,255,255,.1);border-radius:50%;cursor:pointer;transition:var(--ease)}
+.ts-dot.on{background:var(--red);border-color:var(--red);box-shadow:0 0 6px rgba(193,39,45,.3)}
+.ts-dot:hover:not(.on){border-color:rgba(255,255,255,.2)}
+.ts-bar{height:1px;background:rgba(255,255,255,.06);margin-top:10px;overflow:hidden}
+.ts-bar-f{height:100%;background:linear-gradient(90deg,var(--red),var(--green));transition:width .6s cubic-bezier(.19,1,.22,1);width:0%}
+
+.d-fact{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-left:2px solid var(--red);padding:18px 22px;margin-bottom:40px;max-width:560px;border-radius:0 2px 2px 0}
+.d-fact-l{color:var(--gold);font-size:.52rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;font-weight:600}
+.d-fact p{color:#A09888;font-size:.8rem;line-height:1.8;font-weight:200}
+
+/* ══════ ORACLE ══════ */
+.oracle{max-width:700px;margin:0 auto;background:var(--bg-card);box-shadow:var(--shadow);padding:30px;position:relative;border-radius:2px}
+.oracle::before{content:'✦';position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--bg);padding:0 10px;color:var(--red);font-size:.85rem}
+.chat{height:250px;overflow-y:auto;padding:18px;border-bottom:1px solid var(--border);margin-bottom:14px;scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.08) transparent}
+.chat::-webkit-scrollbar{width:3px}
+.chat::-webkit-scrollbar-thumb{background:rgba(0,0,0,.08);border-radius:2px}
+.chat p{margin-bottom:12px;line-height:1.7;font-size:.83rem;color:var(--text-sec)}
+.chat p strong{color:var(--red)}
+.chat .omsg strong{color:var(--green)}
+.tc{display:inline-block;width:2px;height:1em;background:var(--green);animation:blk .6s step-end infinite;vertical-align:text-bottom;margin-left:2px}
+@keyframes blk{50%{opacity:0}}
+.cinput{display:flex;gap:8px}
+.cinput input{flex:1;padding:12px 16px;border:1px solid var(--border);background:var(--bg);color:var(--text);outline:none;font-family:'Montserrat',sans-serif;font-size:.8rem;transition:border-color .3s;border-radius:2px}
+.cinput input:focus{border-color:var(--red)}
+.cinput input::placeholder{color:var(--text-muted)}
+.cinput button{padding:0 26px;background:var(--red);color:#fff;border:none;cursor:pointer;font-family:'Cinzel',serif;letter-spacing:2px;font-size:.62rem;transition:var(--ease);border-radius:2px}
+.cinput button:hover{background:var(--gold)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    nav{padding:16px 22px}
+    .nav-cr{display:none}
+    .nav-links{display:none;position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(244,239,230,.97);backdrop-filter:blur(30px);flex-direction:column;justify-content:center;align-items:center;gap:8px;z-index:99999}
+    .nav-links.open{display:flex}
+    .nav-links a{font-size:.82rem;padding:12px 26px}
+    .ham{display:flex}
+    .sdots{display:none}
+    .pi{padding:110px 5% 60px}
+    .grid{grid-template-columns:1fr}
+    .morph-glass{padding:36px 5% 60px}
+    .home-stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:none}
+    .ts-slide{flex-direction:column;padding:20px 16px;gap:6px}
+    .ts-year{font-size:1.6rem;min-width:auto}
+    .morph-htext{padding:0 5% 40px;min-height:40vh}
+    .mh-title{font-size:clamp(1.6rem,6vw,2.5rem)}
+    .qr-float{bottom:14px;right:16px}
+    .qr-float-img{width:58px;height:58px;padding:4px}
+}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="ld-r"><span></span><span></span><span></span></div><div class="ld-t">Loading Kingdom</div></div>
+<div id="cdot"></div><div id="cring"></div>
+<div id="curtain"></div>
+
+<div class="morph-bg" id="mBgEl" onclick="closeMorph()"></div>
+<div class="morph-wrap" id="mWrap">
+    <div class="morph-prog" id="mProg"></div>
+    <div class="morph-imgbg"><img id="mBgI" src="" alt=""></div>
+    <button class="morph-close" id="mClose" onclick="closeMorph()">← BACK</button>
+    <div class="morph-scroll" id="mScroll">
+        <div class="morph-htext">
+            <div class="mh-title" id="mHTitle"></div>
+            <div class="mh-sub" id="mhSub"></div>
+        </div>
+        <div class="morph-glass">
+            <div class="morph-body" id="mBody"></div>
+        </div>
+    </div>
+</div>
+
+<div class="sdots" id="sDots">
+    <div class="sdot on" onclick="go('home')"><span class="sdot-l">Home</span></div>
+    <div class="sdot" onclick="go('cities')"><span class="sdot-l">Cities</span></div>
+    <div class="sdot" onclick="go('food')"><span class="sdot-l">Gastronomy</span></div>
+    <div class="sdot" onclick="go('culture')"><span class="sdot-l">Culture</span></div>
+    <div class="sdot" onclick="go('adventure')"><span class="sdot-l">Adventure</span></div>
+    <div class="sdot" onclick="go('guide')"><span class="sdot-l">Oracle</span></div>
+</div>
+
+<nav>
+    <div class="nav-l">
+        <div class="logo" id="logo">MAROC</div>
+        <div class="nav-cr">MALAK & AYA</div>
+    </div>
+    <div class="nav-links" id="navL">
+        <a onclick="go('home')" class="on" data-p="home">Home</a>
+        <a onclick="go('cities')" data-p="cities">Cities</a>
+        <a onclick="go('food')" data-p="food">Gastronomy</a>
+        <a onclick="go('culture')" data-p="culture">Culture</a>
+        <a onclick="go('adventure')" data-p="adventure">Adventure</a>
+        <a onclick="go('guide')" data-p="guide">AI Oracle</a>
+    </div>
+    <div class="ham" onclick="document.getElementById('navL').classList.toggle('open')"><span></span><span></span><span></span></div>
+</nav>
+
+<section id="home" class="page on">
+    <div class="home-hero" id="homeHero">
+        <p class="hero-sub">Welcome to the Kingdom</p>
+        <h1>Kingdom of <span>Light</span></h1>
+        <div class="hline"></div>
+        <p class="hero-desc">Where ancient empires meet golden deserts, where the scent of spices fills labyrinthine medinas, and every sunset paints the Atlas Mountains in fire.</p>
+        <button class="btn-m" id="heroBtn"><span>Enter the Realm</span></button>
+    </div>
+    <div class="home-stats" id="homeStats">
+        <div class="stat"><div class="stat-n"><span data-t="1070">0</span><em>+</em></div><span class="stat-l">Years of History</span></div>
+        <div class="stat"><div class="stat-n"><span data-t="37">0</span><em>M</em></div><span class="stat-l">Population</span></div>
+        <div class="stat"><div class="stat-n"><span data-t="12">0</span><em></em></div><span class="stat-l">UNESCO Sites</span></div>
+        <div class="stat"><div class="stat-n"><span data-t="4">0</span><em></em></div><span class="stat-l">Imperial Cities</span></div>
+    </div>
+    <div class="home-mq">
+        <div class="mq-track"><span><b>Marrakech</b> · Chefchaouen · Casablanca · <b>Fez</b> · Sahara · Atlas · <b>Tajine</b> · Zellige · Mint Tea · <b>Hammam</b> · Souk · Riad · <b>Medina</b> · Berber · Kingdom of Light · </span><span><b>Marrakech</b> · Chefchaouen · Casablanca · <b>Fez</b> · Sahara · Atlas · <b>Tajine</b> · Zellige · Mint Tea · <b>Hammam</b> · Souk · Riad · <b>Medina</b> · Berber · Kingdom of Light · </span></div>
+    </div>
+    <div class="home-credit">
+        <div class="hc-star">✦</div>
+        <div class="hc-label">A PROJECT CRAFTED BY</div>
+        <div class="hc-names">MALAK <span class="hc-amp">&</span> AYA</div>
+        <div class="hc-line"></div>
+    </div>
+    <div class="home-ft">
+        <p>Kingdom of Morocco</p>
+        <div class="qr-float" id="qrFloat">
+            <img class="qr-float-img" id="qrImg" src="" alt="Scan to visit">
+            <span class="qr-float-label">Scan to Visit</span>
+        </div>
+    </div>
+</section>
+
+<section id="cities" class="page"><div class="pi">
+    <h2 class="stitle" data-text="Imperial Cities">Imperial Cities</h2><div class="sline"></div><p class="ssub">Walk through centuries of royal history</p>
+    <div class="grid">
+        <div class="card" onclick="openMorph(this,'marrakech')"><div class="card-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqSGq5r1N0gzqSvhg743EgVW3YivMhaK11TA&s" alt="Marrakech"></div><div class="card-body"><h3>Marrakech</h3><p>The Pearl of the South. From the Majorelle Garden to the royal Bahia Palace, a city of rose-colored dreams and golden sunsets over Jemaa el-Fnaa.</p></div></div>
+        <div class="card" onclick="openMorph(this,'chefchaouen')"><div class="card-img"><img src="https://travelplansmarrakech.com/wp-content/uploads/2024/03/2.jpg" alt="Chefchaouen"></div><div class="card-body"><h3>Chefchaouen</h3><p>The Blue Dream. A mountain city where every wall is a canvas of azure, offering a serene escape nestled in the Rif Mountains.</p></div></div>
+        <div class="card" onclick="openMorph(this,'casablanca')"><div class="card-img"><img src="https://images.contentstack.io/v3/assets/blt06f605a34f1194ff/blta01aa4bb8f286df8/68683c9f242610b914b2c95a/iStock-2152434554-MOBILE_HEADER.jpg?format=webp&auto=avif&quality=60&crop=4%3A3&width=1440" alt="Casablanca"></div><div class="card-body"><h3>Casablanca</h3><p>Modern Majesty. Home to the Hassan II Mosque — an architectural masterpiece rising from the waves of the Atlantic Ocean.</p></div></div>
+    </div>
+</div></section>
+
+<section id="food" class="page"><div class="pi">
+    <h2 class="stitle" data-text="Royal Gastronomy">Royal Gastronomy</h2><div class="sline"></div><p class="ssub">A feast for the senses</p>
+    <div class="grid">
+        <div class="card" onclick="openMorph(this,'tajine')"><div class="card-img"><img src="https://images.radio-canada.ca/v1/alimentation/ingredient/4x3/tajine-generique.jpg" alt="Tajine"></div><div class="card-body"><h3>Royal Lamb Tajine</h3><p>Slow-cooked for hours with prunes, toasted almonds, and the finest saffron from Taliouine — a dish worthy of sultans.</p></div></div>
+        <div class="card" onclick="openMorph(this,'rfissa')"><div class="card-img"><img src="https://cdn.shopify.com/s/files/1/0863/8234/6571/files/865ef1a96fd93692ccc5df6b5b2e08ec_480x480.jpg?v=1735765158" alt="Rfissa"></div><div class="card-body"><h3>Rfissa Traditionnelle</h3><p>The ultimate celebration dish. Shredded msemmen, tender chicken, and lentils simmered in a fragrant fenugreek broth.</p></div></div>
+        <div class="card" onclick="openMorph(this,'tea')"><div class="card-img"><img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=800&auto=format&fit=crop" alt="Mint Tea"></div><div class="card-body"><h3>Ceremonial Mint Tea</h3><p>Hand-poured from a silver teapot in a graceful arc, this "Berber Whiskey" is the soul of Moroccan hospitality.</p></div></div>
+    </div>
+</div></section>
+
+<section id="culture" class="page"><div class="pi">
+    <h2 class="stitle" data-text="Ancient Heritage">Ancient Heritage</h2><div class="sline"></div><p class="ssub">Traditions carved in stone and color</p>
+    <div class="grid">
+        <div class="card" onclick="openMorph(this,'zellige')"><div class="card-img"><img src="https://chicmorocco.com/wp-content/uploads/2024/12/zellige.jpg" alt="Zellige"></div><div class="card-body"><h3>Art of Zellige</h3><p>Intricate geometric tilework hand-cut by master artisans in Fez, representing the infinite nature of creation and divine beauty.</p></div></div>
+        <div class="card" onclick="openMorph(this,'lanterns')"><div class="card-img"><img src="https://m.media-amazon.com/images/I/71R3IzR0+3L.jpg" alt="Lanterns"></div><div class="card-body"><h3>The Lantern Makers</h3><p>Brass and glass transformed into stars. The lantern artisans of Marrakech carry on a craft that has illuminated Moroccan nights for centuries.</p></div></div>
+    </div>
+</div></section>
+
+<section id="adventure" class="page"><div class="pi">
+    <h2 class="stitle" data-text="Extraordinary Adventures">Extraordinary Adventures</h2><div class="sline"></div><p class="ssub">From dunes to peaks</p>
+    <div class="grid">
+        <div class="card" onclick="openMorph(this,'sahara')"><div class="card-img"><img src="https://www.desertmajesty.com/wp-content/uploads/2020/06/Luxury-Desert-Camp.jpg" alt="Sahara"></div><div class="card-body"><h3>Sahara Desert Camp</h3><p>A private camp under the stars of Merzouga's Erg Chebbi dunes — where silence speaks louder than any city.</p></div></div>
+        <div class="card" onclick="openMorph(this,'balloon')"><div class="card-img"><img src="https://24camels.com/wp-content/uploads/2024/07/hot-air-balloon-in-Marrakech-3.jpg" alt="Balloon"></div><div class="card-body"><h3>Hot Air Balloon at Dawn</h3><p>Soar above valleys and villages at sunrise, with the Atlas Mountains painted in hues of amber and rose.</p></div></div>
+    </div>
+</div></section>
+
+<section id="guide" class="page"><div class="pi">
+    <h2 class="stitle" data-text="The Moroccan Oracle">The Moroccan Oracle</h2><div class="sline"></div><p class="ssub">Ask and you shall discover</p>
+    <div class="oracle">
+        <div class="chat" id="chat"><p class="omsg"><strong>Oracle:</strong> Ahlan wa sahlan, traveler. I hold the secrets of the Kingdom — from the hidden riads of Fez to the deepest wells of the Sahara. What would you like to know?</p></div>
+        <div class="cinput"><input type="text" id="uIn" placeholder="Ask about Marrakech, tajine, the Sahara..." onkeydown="if(event.key==='Enter')ask()"><button onclick="ask()">ASK</button></div>
+    </div>
+</div></section>
+
+<script>
+/* ═══════════════════════════════
+   DATA
+   ═══════════════════════════════ */
+const D={
+marrakech:{img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqSGq5r1N0gzqSvhg743EgVW3YivMhaK11TA&s',title:'Marrakech',sub:'The Pearl of the South · Est. 1062',intro:'Founded by the Almoravid dynasty in 1062, Marrakech has served as the capital of multiple Moroccan empires. Its red sandstone walls gave it the nickname "The Red City." Today, it stands as Morocco\'s cultural heart — a living labyrinth of souks, palaces, and gardens where the ancient and modern collide beneath the shadow of the Atlas Mountains.',tl:[{y:'1062',t:'Yusuf ibn Tashfin of the Almoravid dynasty founds Marrakech, transforming it into a major trading hub connecting sub-Saharan Africa to the Mediterranean world.'},{y:'1147',t:'The Almohads conquer Marrakech, demolishing many Almoravid monuments. They build the iconic Koutoubia Mosque and the city\'s first great walls.'},{y:'1558',t:'Under the Saadian dynasty, construction begins on the magnificent Saadian Tombs — a royal necropolis that would remain hidden for centuries.'},{y:'1912',t:'The French Protectorate begins. The French build the modern "Ville Nouvelle" outside the ancient medina walls, creating a dual-city landscape.'},{y:'1956',t:'Morocco gains independence. King Mohammed V returns from exile, and Marrakech reclaims its status as a royal city.'},{y:'Today',t:'With over 2 million tourists annually, Marrakech is Morocco\'s most visited city — home to Jemaa el-Fnaa, a UNESCO Masterpiece of Oral Heritage.'}],fact:'The walls surrounding the medina stretch for 19 kilometers and were painted in the city\'s signature red by order of Sultan Moulay Yusuf in the 1920s, matching the natural red sandstone of the region.'},
+chefchaouen:{img:'https://travelplansmarrakech.com/wp-content/uploads/2024/03/2.jpg',title:'Chefchaouen',sub:'The Blue Pearl of the Rif · Est. 1471',intro:'Perched in the Rif Mountains of northern Morocco, Chefchaouen is one of the most photogenic cities on Earth. Every wall, every staircase, every doorway is painted in shades of blue — from deep cobalt to pale sky. The tradition of blue-washing dates back centuries and remains one of Morocco\'s most enchanting mysteries.',tl:[{y:'1471',t:'Moulay Ali ibn Rashid al-Alami founds Chefchaouen as a small kasbah to defend against Portuguese invasions from the north coast.'},{y:'1492',t:'Following the fall of Granada, waves of Muslim and Jewish refugees from Andalusia settle in Chefchaouen, bringing their artisan traditions.'},{y:'1560s',t:'Jewish settlers begin painting buildings blue — possibly to symbolize the sky and heaven, or to repel mosquitoes.'},{y:'1920',t:'Spain occupies the northern Rif region during the Spanish Protectorate era. Chefchaouen comes under European influence for 36 years.'},{y:'1956',t:'Morocco regains independence. Chefchaouen is reunified with the Kingdom and begins its transformation into a destination for travelers.'},{y:'Today',t:'Chefchaouen is a UNESCO-recognized heritage city, famous worldwide for its blue medina, cannabis cultivation, and mountain trekking trails.'}],fact:'The blue paint was originally made by mixing limestone with natural indigo dye. Jewish residents believed the color reminded them of God\'s power above. After most Jewish families left in the 1940s-60s, the tradition was kept alive — now it\'s the law: you must paint your house blue.'},
+casablanca:{img:'https://images.contentstack.io/v3/assets/blt06f605a34f1194ff/blta01aa4bb8f286df8/68683c9f242610b914b2c95a/iStock-2152434554-MOBILE_HEADER.jpg?format=webp&auto=avif&quality=60&crop=4%3A3&width=1440',title:'Casablanca',sub:'The Economic Capital · From Anfa to Megacity',intro:'Casablanca is Morocco\'s beating economic heart — a city of contrasts where Art Deco boulevards meet Islamic architecture, where the world\'s largest mosque rises from the Atlantic waves, and where a pirate port became Africa\'s financial capital.',tl:[{y:'7th C.',t:'Originally known as Anfa, a small Berber settlement and fishing port on the Atlantic coast, evolving into a minor trading post.'},{y:'12th–15th C.',t:'Anfa becomes a notorious pirate port attacking ships along the Atlantic coast — a haven for Barbary corsairs.'},{y:'1468',t:'The Portuguese, enraged by pirate attacks, destroy Anfa completely. The city lies in ruins for nearly 50 years.'},{y:'1515',t:'The Portuguese rebuild under the name Casa Branca ("White House"), referring to the white-washed buildings.'},{y:'1755',t:'The Great Lisbon Earthquake devastates Casa Branca. The city is almost entirely destroyed by the resulting tsunami.'},{y:'1770',t:'Sultan Mohammed ben Abdallah rebuilds and renames it Dar el Beida — which the Spanish translate to Casablanca.'},{y:'Jan 1943',t:'The Casablanca Conference — Roosevelt, Churchill, and de Gaulle meet at the Anfa Hotel. They announce the demand for "unconditional surrender" of the Axis powers.'},{y:'1993',t:'The Hassan II Mosque is inaugurated. Its minaret soars 210 meters — the tallest in the world. Built directly over the ocean with a retractable roof.'},{y:'Today',t:'With nearly 4 million people, Casablanca is Morocco\'s largest city, home to its stock exchange, tallest skyscrapers, and most important corporations.'}],fact:'During WWII, the real Casablanca was nothing like the 1942 Hollywood film. The movie was shot entirely on Warner Bros. studio lots in Hollywood — Humphrey Bogart never set foot in Morocco.'},
+tajine:{img:'https://images.radio-canada.ca/v1/alimentation/ingredient/4x3/tajine-generique.jpg',title:'Royal Lamb Tajine',sub:'The Soul of Moroccan Cuisine',intro:'The tajine is more than a dish — it is a philosophy of cooking. Named after the earthenware pot in which it is slow-cooked, the tajine embodies the Moroccan approach to food: patience, layering of flavors, and communal sharing.',tl:[{y:'Ancient',t:'The word "tajine" comes from the Berber "ṭajin," meaning "shallow earthen pot." The technique predates the Islamic era, rooted in Amazigh nomadic traditions.'},{y:'9th C.',t:'New ingredients arrive via trade routes: saffron from Persia, cinnamon from Sri Lanka, almonds from the Middle East.'},{y:'Medieval',t:'The royal courts of Fez and Marrakech elevate the tajine to high cuisine. Complex recipes become symbols of wealth and status.'},{y:'16th C.',t:'Tomatoes, potatoes, and peppers arrive from the New World. The classic "meat with prunes and almonds" becomes a royal standard.'},{y:'Today',t:'The tajine is Morocco\'s national dish. From street stalls to five-star riads, it remains the centerpiece of every Moroccan table.'}],fact:'The conical lid of the tajine pot is an engineering marvel: it traps steam and returns condensation to the dish, meaning no water is lost during hours of cooking — perfect for desert environments where water is precious.'},
+rfissa:{img:'https://cdn.shopify.com/s/files/1/0863/8234/6571/files/865ef1a96fd93692ccc5df6b5b2e08ec_480x480.jpg?v=1735765158',title:'Rfissa Traditionnelle',sub:'The Celebration Dish of Morocco',intro:'Rfissa is the dish Moroccans turn to for life\'s most important moments — childbirth, weddings, and religious holidays. A complex, deeply aromatic dish of shredded msemmen, slow-cooked chicken, and lentils bathed in a fenugreek-infused broth.',tl:[{y:'Ancient',t:'Rfissa\'s origins lie in the fusion of Amazigh grain-based dishes and Arab-Andalusian culinary techniques brought after the 8th century.'},{y:'Medieval',t:'The dish becomes associated with Fez\'s royal kitchens. Fenugreek is prized for its medicinal properties as much as its flavor.'},{y:'Tradition',t:'Rfissa becomes the "dish of new mothers." After childbirth, Moroccan women are served rfissa for its supposed restorative powers.'},{y:'Eid',t:'Rfissa becomes a staple of Eid al-Adha celebrations, where the sacrificial lamb or chicken makes the dish even more significant.'},{y:'Today',t:'While rarely found in restaurants, rfissa is experiencing a revival among young Moroccan chefs bringing family recipes into the spotlight.'}],fact:'The fenugreek (helba) in rfissa gives it a distinctive aroma that Moroccans either love or find overwhelming. The spice is soaked for 24 hours before cooking, and its scent is so powerful that neighbors can smell when someone is making rfissa.'},
+tea:{img:'https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=800&auto=format&fit=crop',title:'Ceremonial Mint Tea',sub:'Morocco\'s Liquid Hospitality',intro:'In Morocco, tea is not a beverage — it is a ritual, a social contract, and an art form. Known as "Berber Whiskey," it is served at every meeting, every negotiation, every welcome.',tl:[{y:'18th C.',t:'Tea first arrives through British and Dutch trade. Initially a luxury item available only to the elite in coastal cities.'},{y:'Mid-18th',t:'Legend says Sultan Moulay Ismail received a gift of tea from a European envoy and popularized it among the nobility.'},{y:'19th C.',t:'Tea becomes affordable and spreads to every level of society. Fresh spearmint creates the iconic blend.'},{y:'Ritual',t:'A formal ceremony develops: tea is washed, steeped with mint and sugar, poured from height to create "the crown" of foam.'},{y:'Today',t:'Morocco is one of the world\'s largest tea importers. The ceremony remains unchanged — a symbol of welcome and friendship.'}],fact:'Moroccans pour tea from up to 50 centimeters height. The foam — called "the crown" or "the turban" — is the sign of well-made tea. A proverb says: "The first glass is as gentle as life, the second as strong as love, the third as bitter as death."'},
+zellige:{img:'https://chicmorocco.com/wp-content/uploads/2024/12/zellige.jpg',title:'Art of Zellige',sub:'A Thousand-Year-Old Geometric Mastery',intro:'Zellige is the art of hand-cutting geometric tiles into intricate mosaic patterns — born in Fez over a thousand years ago and still practiced by master artisans. Each piece is cut by eye, by hand, using a hammer and chisel. No two panels are ever identical.',tl:[{y:'10th C.',t:'Zellige originates in Fez, influenced by Roman and Byzantine mosaics. Early versions use simple white and brown patterns.'},{y:'12th C.',t:'Under the Almohads, zellige evolves into complex star patterns. Green and blue tiles appear for the first time.'},{y:'14th C.',t:'The Marinids commission zellige for the great madrasas of Fez — including the Bou Inania, considered the masterpiece of zellige art.'},{y:'16th–17th',t:'New colors: yellow from cadmium, red from iron oxide. Patterns become extraordinarily complex, with 300+ pieces per square meter.'},{y:'Today',t:'UNESCO recognizes zellige as intangible cultural heritage. Apprenticeship takes 10+ years. A master can cut 400 tiles per day — each unique.'}],fact:'A single square meter of complex zellige can contain over 1,000 individually hand-cut pieces. The artisans use no templates, no machines — only a hammer, a chisel, and a lifetime of trained intuition passed from father to son for generations.'},
+lanterns:{img:'https://m.media-amazon.com/images/I/71R3IzR0+3L.jpg',title:'The Lantern Makers',sub:'Light in Brass and Glass',intro:'The lanterns of Morocco are more than decorative objects — they are portable architecture of light. Born from the same geometric traditions as zellige, each lantern transforms a candle\'s flame into a symphony of stars and shadows.',tl:[{y:'10th C.',t:'Metal lantern-making arrives with Andalusian artisans, bringing techniques of brass piercing and glass staining from Cordoba and Granada.'},{y:'14th C.',t:'Lanterns become essential in Moroccan mosques, madrasas, and palaces. Patterns drawn from the same math as zellige.'},{y:'Medieval',t:'Lantern-makers of Fez and Marrakech form specialized guilds. Each workshop develops its own signature patterns.'},{y:'19th C.',t:'Colored glass becomes widely available. Lanterns incorporate reds, blues, greens, and ambers — creating the rainbow glow now iconic to Moroccan interiors.'},{y:'Today',t:'The lanterns of Marrakech\'s Rahba Kedima square are among the most photographed sights in Morocco. The craft is now a global design phenomenon.'}],fact:'Traditional Moroccan lanterns are made entirely by hand: the brass frame is pierced with a hammer and nail, glass panels are hand-cut, and colored finishes use techniques unchanged for 500 years. A single complex lantern takes a master artisan two weeks to complete.'},
+sahara:{img:'https://www.desertmajesty.com/wp-content/uploads/2020/06/Luxury-Desert-Camp.jpg',title:'Sahara Desert Camp',sub:'The World\'s Greatest Desert · 9.2 Million km²',intro:'The Sahara is not just a desert — it is a living archive of Earth\'s history. It was once an ocean, then a green savannah with hippos and elephants, and now the largest hot desert on the planet.',tl:[{y:'~7M yrs',t:'The Sahara was covered by the ancient Tethys Sea. Marine fossils can still be found — proof that the world\'s largest hot desert was once underwater.'},{y:'~5000 BC',t:'The "Green Sahara" era. Rock paintings show hippos, elephants, giraffes, and crocodiles. The region was a lush savannah with lakes and rivers.'},{y:'~3000 BC',t:'A dramatic shift in Earth\'s orbit causes the African monsoon to retreat south. The Sahara desertifies, forcing populations to migrate to the Nile.'},{y:'8th–16th C.',t:'Trans-Saharan trade routes connect West Africa to the Mediterranean. Gold, salt, and knowledge flow across the desert on camel caravans.'},{y:'Today',t:'The Erg Chebbi dunes near Merzouga reach 150 meters high. Luxury camps offer travelers the clearest night skies on Earth.'}],fact:'The Sahara is comparable in size to China or the United States. Yet the night sky above Erg Chebbi is classified as a "Dark Sky Reserve" — with zero light pollution, you can see the Milky Way in such detail that it casts shadows on the sand.'},
+balloon:{img:'https://24camels.com/wp-content/uploads/2024/07/hot-air-balloon-in-Marrakech-3.jpg',title:'Hot Air Balloon at Dawn',sub:'Where Sky Meets Atlas',intro:'There is no more poetic way to see Morocco than from a basket floating at dawn. As the first light paints the Atlas Mountains gold and pink, the world below unfolds in silence — olive groves, Berber villages, palm plantations, and the distant red walls of Marrakech.',tl:[{y:'1783',t:'The Montgolfier brothers invent the hot air balloon in France. Humans achieve sustained flight for the first time — 120 years before the airplane.'},{y:'2000s',t:'Pioneering operators launch Morocco\'s first commercial balloon flights from the palm groves east of Marrakech.'},{y:'2010s',t:'Balloon tourism booms. Multiple companies operate daily flights, carrying thousands per year over one of North Africa\'s most scenic landscapes.'},{y:'Flight',t:'Passengers meet at 4:30 AM. The balloon inflates under starlight. Liftoff at dawn. ~60 minutes at 1,000–3,000 meters. Traditional Berber breakfast after landing.'},{y:'Today',t:'Hot air ballooning over Marrakech is rated among the top 10 balloon experiences in the world — alongside Cappadocia and the Serengeti.'}],fact:'On a clear morning from a balloon above Marrakech, you can see four distinct zones: the red city, green palm groves, brown Haouz Plain, and snow-capped High Atlas Mountains 60km away — all in a single panoramic view.'}
+};
+
+/* ═══════════════════════════════
+   BUILD MORPH BODY
+   ═══════════════════════════════ */
+let tsN=0,tsC=0;
+function buildBody(d){
+    tsN=d.tl.length;tsC=0;
+    const sl=d.tl.map(t=>`<div class="ts-slide"><div><div class="ts-year">${t.y}</div><div class="ts-yline"></div></div><div class="ts-txt">${t.t}</div></div>`).join('');
+    let dots='';for(let i=0;i<d.tl.length;i++)dots+=`<div class="ts-dot${i===0?' on':''}" onclick="tsGo(${i})"></div>`;
+    return `<div class="d-line"></div><div class="d-intro">${d.intro}</div><div class="d-sec">Through the Ages</div><div class="ts"><div class="ts-vp" id="tsVp"><div class="ts-track" id="tsTk">${sl}</div></div><div class="ts-ctrls"><button class="ts-btn" id="tsPv" onclick="tsGo(tsC-1)" disabled>← PREV</button><div class="ts-dots">${dots}</div><button class="ts-btn" id="tsNx" onclick="tsGo(tsC+1)">NEXT →</button></div><div class="ts-bar"><div class="ts-bar-f" id="tsBf"></div></div></div><div class="d-fact"><div class="d-fact-l">Did You Know?</div><p>${d.fact}</p></div>`;
+}
+function tsGo(i){
+    if(i<0||i>=tsN||mBusy)return;tsC=i;
+    const tk=document.getElementById('tsTk');if(tk)tk.style.transform='translateX(-'+i*100+'%)';
+    const pv=document.getElementById('tsPv'),nx=document.getElementById('tsNx');
+    if(pv)pv.disabled=i===0;if(nx)nx.disabled=i===tsN-1;
+    document.querySelectorAll('.ts-dot').forEach((d,idx)=>d.classList.toggle('on',idx===i));
+    const bf=document.getElementById('tsBf');if(bf)bf.style.width=((i+1)/tsN*100)+'%';
+}
+
+/* ═══════════════════════════════
+   MORPH — CLIP-PATH + BLURRED IMG BG
+   ═══════════════════════════════ */
+let mCard=null,mOpen=false,mBusy=false;
+const mW=document.getElementById('mWrap'),mBgEl=document.getElementById('mBgEl');
+const mScroll=document.getElementById('mScroll'),mB=document.getElementById('mBody');
+const mBgI=document.getElementById('mBgI'),mCl=document.getElementById('mClose');
+const mPr=document.getElementById('mProg');
+
+function openMorph(card,key){
+    if(mBusy)return;mBusy=true;mCard=card;
+    const d=D[key],r=card.getBoundingClientRect();
+    mBgI.classList.remove('ok');mBgI.style.opacity='0';mBgI.src=d.img;
+    const showBg=()=>mBgI.classList.add('ok');
+    if(mBgI.complete&&mBgI.naturalWidth>0)showBg();else mBgI.onload=showBg;
+    document.getElementById('mHTitle').textContent=d.title;
+    document.getElementById('mhSub').textContent=d.sub;
+    mB.innerHTML=buildBody(d);
+    mB.style.transition='none';mB.style.opacity='0';mB.style.transform='translateY(18px)';
+    mCl.classList.remove('show');mPr.style.width='0%';
+    const inset=`inset(${r.top}px ${window.innerWidth-r.left-r.width}px ${window.innerHeight-r.top-r.height}px ${r.left}px)`;
+    mW.style.transition='none';mW.style.clipPath=inset;mW.classList.add('on');
+    mBgEl.style.transition='opacity .3s ease .1s';mBgEl.style.opacity='1';mBgEl.style.pointerEvents='auto';
+    mW.offsetHeight;
+    mW.style.transition='clip-path .6s cubic-bezier(.19,1,.22,1)';mW.style.clipPath='inset(0px)';
+    setTimeout(()=>{
+        mCl.classList.add('show');
+        mB.style.transition='opacity .4s ease .12s,transform .4s ease .12s';mB.style.opacity='1';mB.style.transform='translateY(0)';
+        const bf=document.getElementById('tsBf');if(bf)bf.style.width=(1/tsN*100)+'%';
+        setTimeout(()=>{mScroll.style.overflowY='auto';mScroll.style.overflowX='hidden';mOpen=true;mBusy=false},450);
+    },280);
+}
+
+function closeMorph(){
+    if(mBusy||!mOpen)return;mBusy=true;mOpen=false;
+    mScroll.style.overflowY='hidden';mScroll.style.overflowX='hidden';
+    mCl.classList.remove('show');mBgI.classList.remove('ok');
+    mB.style.transition='opacity .18s ease,transform .18s ease';mB.style.opacity='0';mB.style.transform='translateY(10px)';
+    setTimeout(()=>{
+        const r=mCard.getBoundingClientRect();
+        const inset=`inset(${r.top}px ${window.innerWidth-r.left-r.width}px ${window.innerHeight-r.top-r.height}px ${r.left}px)`;
+        mW.style.transition='clip-path .5s cubic-bezier(.19,1,.22,1)';mW.style.clipPath=inset;
+        mBgEl.style.transition='opacity .3s ease';mBgEl.style.opacity='0';mBgEl.style.pointerEvents='none';
+        setTimeout(()=>{mW.classList.remove('on');mBusy=false},500);
+    },200);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mOpen)closeMorph()});
+
+mScroll.addEventListener('scroll',()=>{
+    if(!mOpen)return;const s=mScroll.scrollTop,t=mScroll.scrollHeight-mScroll.clientHeight;
+    mPr.style.width=(t>0?(s/t*100):0)+'%';
+});
+
+/* ═══════════════════════════════
+   NAV + SCRAMBLE
+   ═══════════════════════════════ */
+let cur='home',navBusy=false;
+const sc='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+function scramble(el,final){
+    let iter=0;const len=final.length;
+    const iv=setInterval(()=>{
+        el.textContent=final.split('').map((c,i)=>{if(i<iter)return c;if(c===' ')return' ';return sc[Math.floor(Math.random()*sc.length)]}).join('');
+        iter+=.6;if(iter>=len){el.textContent=final;clearInterval(iv)}
+    },22);
+}
+function go(id){
+    if(mOpen){closeMorph();return}
+    if(cur===id||navBusy)return;navBusy=true;
+    const c=document.getElementById('curtain');
+    document.getElementById('navL').classList.remove('open');
+    document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('on'));
+    document.querySelector('[data-p="'+id+'"]').classList.add('on');
+    document.querySelectorAll('.sdot').forEach((d,i)=>{const p=['home','cities','food','culture','adventure','guide'];d.classList.toggle('on',p[i]===id)});
+    c.classList.add('in');
+    setTimeout(()=>{
+        document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+        const pg=document.getElementById(id);pg.classList.add('on');pg.scrollTop=0;
+        const title=pg.querySelector('.stitle');
+        if(title){const txt=title.dataset.text||title.textContent;title.textContent=txt;scramble(title,txt)}
+        animCards(id);cur=id;
+        c.classList.remove('in');c.classList.add('out');
+        setTimeout(()=>{c.classList.remove('out');navBusy=false},300);
+    },300);
+}
+function animCards(pid){document.querySelectorAll('#'+pid+' .card').forEach((c,i)=>{c.classList.remove('vis');setTimeout(()=>c.classList.add('vis'),50+i*110)})}
+document.getElementById('heroBtn').addEventListener('click',()=>go('cities'));
+
+/* ═══════════════════════════════
+   3D TILT
+   ═══════════════════════════════ */
+const isTouch='ontouchstart'in window||navigator.maxTouchPoints>0;
+if(!isTouch){
+    document.querySelectorAll('.card').forEach(card=>{
+        card.addEventListener('mousemove',e=>{
+            if(mOpen)return;const r=card.getBoundingClientRect();
+            const rx=(e.clientY-r.top-r.height/2)/r.height*-4;
+            const ry=(e.clientX-r.left-r.width/2)/r.width*4;
+            card.style.transition='none';card.style.transform='perspective(800px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-4px) scale(1.008)';
+        });
+        card.addEventListener('mouseleave',()=>{card.style.transition='transform .5s cubic-bezier(.19,1,.22,1),opacity .6s ease,box-shadow .5s ease';card.style.transform='perspective(800px) rotateX(0) rotateY(0) translateY(0) scale(1)'});
+    });
+}
+
+/* ═══════════════════════════════
+   MAGNETIC BUTTON
+   ═══════════════════════════════ */
+if(!isTouch){
+    const hb=document.getElementById('heroBtn');
+    hb.addEventListener('mousemove',e=>{const r=hb.getBoundingClientRect();hb.style.transform='translate('+((e.clientX-r.left-r.width/2)*.15)+'px,'+((e.clientY-r.top-r.height/2)*.15)+'px)';hb.style.transition='none'});
+    hb.addEventListener('mouseleave',()=>{hb.style.transform='translate(0,0)';hb.style.transition='transform .5s cubic-bezier(.19,1,.22,1),box-shadow .5s ease'});
+}
+
+/* ═══════════════════════════════
+   CURSOR
+   ═══════════════════════════════ */
+const dot=document.getElementById('cdot'),ring=document.getElementById('cring');
+let mx=0,my=0,rx2=0,ry2=0;
+if(!isTouch){
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx-4+'px';dot.style.top=my-4+'px'});
+    (function rl(){rx2+=(mx-rx2)*.1;ry2+=(my-ry2)*.1;ring.style.left=rx2+'px';ring.style.top=ry2+'px';ring.classList.add('vis');requestAnimationFrame(rl)})();
+    document.querySelectorAll('.card,.btn-m,.nav-links a,.cinput button,.morph-close,.ts-btn,.ts-dot,.ham,.sdot,.logo').forEach(el=>{
+        el.addEventListener('mouseenter',()=>{dot.style.transform='scale(2.2)';ring.classList.add('big')});
+        el.addEventListener('mouseleave',()=>{dot.style.transform='scale(1)';ring.classList.remove('big')});
+    });
+}else{dot.style.display='none';ring.style.display='none'}
+
+/* ═══════════════════════════════
+   HERO PARALLAX
+   ═══════════════════════════════ */
+if(!isTouch){
+    document.getElementById('homeHero').addEventListener('mousemove',e=>{
+        const x=(e.clientX/window.innerWidth-.5)*10,y=(e.clientY/window.innerHeight-.5)*10;
+        document.getElementById('homeHero').style.backgroundPosition='calc(50% + '+x+'px) calc(50% + '+y+'px)';
+    });
+}
+
+/* ═══════════════════════════════
+   STATS COUNTER
+   ═══════════════════════════════ */
+let statsDone=false;
+function countStats(){
+    if(statsDone)return;statsDone=true;
+    document.querySelectorAll('[data-t]').forEach(el=>{
+        const target=parseInt(el.dataset.t);const start=performance.now();const dur=1600;
+        (function up(now){const p=Math.min((now-start)/dur,1);const e=1-Math.pow(1-p,3);el.textContent=Math.floor(target*e);if(p<1)requestAnimationFrame(up);else el.textContent=target})(start);
+    });
+}
+const stObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){countStats();stObs.unobserve(e.target)}})},{threshold:.4,root:document.getElementById('home')});
+const stEl=document.getElementById('homeStats');if(stEl)stObs.observe(stEl);
+
+/* ═══════════════════════════════
+   ORACLE (TYPING)
+   ═══════════════════════════════ */
+let oBusy=false;
+function ask(){
+    if(oBusy)return;oBusy=true;
+    const inp=document.getElementById('uIn'),box=document.getElementById('chat');
+    if(!inp.value.trim())return;
+    const u=document.createElement('p');u.innerHTML='<strong>You:</strong> '+inp.value;box.appendChild(u);
+    const v=inp.value.toLowerCase();inp.value='';
+    let r="Interesting question. Explore our sections — the Kingdom has much to offer.";
+    if(v.includes('marrakech'))r="Marrakech was founded in 1062 by the Almoravids. Best visited in spring — don't miss the Saadian Tombs at golden hour and a sunset from a rooftop in the medina.";
+    if(v.includes('fes')||v.includes('fez'))r="Fez is the spiritual capital, home to the world's oldest university (859 AD). The Chouara Tannery and Bou Inania Madrasa are unmissable.";
+    if(v.includes('chefchaouen')||v.includes('blue'))r="Chefchaouen was founded in 1471 as a fortress against the Portuguese. The blue paint tradition comes from Jewish settlers — by law, houses must be painted blue.";
+    if(v.includes('casablanca'))r="Casablanca was once a pirate port called Anfa, destroyed by an earthquake in 1755. It hosted the 1943 Casablanca Conference where Roosevelt and Churchill demanded unconditional Axis surrender.";
+    if(v.includes('tajine')||v.includes('food')||v.includes('eat'))r="The tajine pot's conical lid is an engineering marvel — it traps and returns all steam, perfect for desert cooking. Try lamb with prunes in Marrakech.";
+    if(v.includes('rfissa'))r="Rfissa is Morocco's celebration dish — served after childbirth and during Eid. The fenugreek aroma is so powerful that neighbors can smell it through walls.";
+    if(v.includes('tea')||v.includes('mint'))r="Moroccan tea is poured from 50cm height to create 'the crown' of foam. A proverb says: first glass as gentle as life, second as strong as love, third as bitter as death.";
+    if(v.includes('sahara')||v.includes('desert')||v.includes('dune'))r="The Sahara was once a green savannah with hippos and elephants 5,000 years ago. Today, the Erg Chebbi dunes offer the clearest night skies on Earth.";
+    if(v.includes('atlas')||v.includes('mountain')||v.includes('hike')||v.includes('toubkal'))r="The High Atlas includes Toubkal at 4,167m — North Africa's highest peak. The Ait Bougmez valley is called 'Happy Valley' by locals.";
+    if(v.includes('balloon')||v.includes('fly')||v.includes('air'))r="Balloon flights depart at 4:30 AM from Marrakech's palm groves. On winter mornings you can see snow-capped Atlas, palm groves, and the red city — all at once.";
+    if(v.includes('zellige')||v.includes('tile')||v.includes('mosaic'))r="Zellige originated in 10th-century Fez. A single square meter can contain 1,000 hand-cut pieces. Masters train for 10+ years — no machines, only hammer and chisel.";
+    if(v.includes('lantern'))r="Moroccan lanterns use the same geometric math as zellige. A complex lantern takes 2 weeks — the brass is pierced by hand with a hammer and nail.";
+    if(v.includes('when')||v.includes('best time')||v.includes('weather')||v.includes('season'))r="Spring (March–May) and autumn (September–November) are ideal. Summer in Marrakech hits 45°C, winter in the Sahara drops to 0°C at night.";
+    if(v.includes('hello')||v.includes('hi')||v.includes('salam')||v.includes('hey'))r="Wa alaikum salam! Welcome, traveler. Click any card to explore its full history, or ask me anything about the Kingdom.";
+    if(v.includes('currency')||v.includes('money')||v.includes('dirham')||v.includes('price'))r="Morocco uses the Moroccan Dirham (MAD). 1 USD ≈ 10 MAD. Bargaining in souks is expected — start at 40% of the asking price and meet in the middle.";
+    if(v.includes('language')||v.includes('speak')||v.includes('arabic')||v.includes('french'))r="Morocco has two official languages: Arabic and Amazigh. French is widely spoken in business and tourism. Darija (Moroccan Arabic) is the everyday language.";
+    if(v.includes('music')||v.includes('gnawa'))r="Gnawa music is a hypnotic Sufi tradition rooted in sub-Saharan African heritage, recognized by UNESCO. The annual Gnawa World Music Festival in Essaouira is legendary.";
+    if(v.includes('hammam')||v.includes('bath')||v.includes('spa'))r="The hammam is a centuries-old Moroccan ritual of steam bathing and exfoliation. Locals go weekly. It's one of the most authentic experiences you can have.";
+    if(v.includes('shop')||v.includes('souk')||v.includes('buy')||v.includes('market'))r="The souks of Marrakech and Fez are legendary. Best buys: argan oil, leather goods from Fez, Berber carpets, and spices. Always bargain — it's part of the culture.";
+    if(v.includes('king')||v.includes('royal')||v.includes('mohammed'))r="King Mohammed VI has ruled since 1999. The Alaouite dynasty has ruled Morocco since 1631 — one of the longest-ruling families in the world.";
+    if(v.includes('wedding')||v.includes('marriage'))r="A Moroccan wedding lasts 3-7 days! It includes the henna night, the 'amariya' (throne carried by strong men), and elaborate feasts. The bride changes outfits up to 7 times.";
+    if(v.includes('malak')||v.includes('aya'))r="Ah, you know the creators! Malak and AYA poured their hearts into this project — every detail, every pixel, every word was crafted with love for the Kingdom of Morocco. ✦";
+    if(v.includes('thank'))r="Bismillah, you are welcome, traveler. May your journey through the Kingdom be as golden as the desert at sunset. ✦";
+    const b=document.createElement('p');b.className='omsg';
+    const pre=document.createElement('strong');pre.textContent='Oracle: ';b.appendChild(pre);
+    const sp=document.createElement('span');b.appendChild(sp);
+    const cur2=document.createElement('span');cur2.className='tc';b.appendChild(cur2);
+    box.appendChild(b);box.scrollTop=box.scrollHeight;
+    let i=0;const ti=setInterval(()=>{sp.textContent+=r[i];i++;box.scrollTop=box.scrollHeight;if(i>=r.length){clearInterval(ti);cur2.remove();oBusy=false}},16);
+}
+
+/* ═══════════════════════════════
+   IMAGE FALLBACK
+   ═══════════════════════════════ */
+document.querySelectorAll('.card-img img').forEach(img=>{
+    img.onerror=function(){this.style.display='none';const fb=document.createElement('div');fb.className='card-img-fb';fb.textContent=this.alt||'Morocco';this.parentNode.appendChild(fb)};
+});
+
+/* ═══════════════════════════════
+   QR CODE
+   ═══════════════════════════════ */
+(function(){
+    var qrImg=document.getElementById('qrImg');
+    var url=window.location.href;
+    qrImg.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(url)+'&color=1A1714&bgcolor=F4EFE6';
+    qrImg.onerror=function(){
+        this.style.display='none';
+        var fb=document.createElement('div');
+        fb.className='qr-float-img';
+        fb.style.display='flex';fb.style.alignItems='center';fb.style.justifyContent='center';
+        fb.style.fontSize='.45rem';fb.style.letterSpacing='2px';fb.style.color='var(--text-muted)';
+        fb.style.textTransform='uppercase';fb.textContent='QR';
+        this.parentNode.insertBefore(fb,this);
+    };
+})();
+
+/* ═══════════════════════════════
+   LOADER
+   ═══════════════════════════════ */
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('loader').classList.add('hide'),900)});
+
+/* ═══════════════════════════════
+   EASTER EGG
+   ═══════════════════════════════ */
+let lc=0,lt;
+document.getElementById('logo').addEventListener('click',()=>{
+    clearTimeout(lt);lc++;
+    if(lc>=5){lc=0;
+        const ov=document.createElement('div');
+        ov.style.cssText='position:fixed;inset:0;z-index:9999990;background:rgba(244,239,230,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;animation:up .5s ease both';
+        ov.innerHTML=`<div style="font-family:Cinzel,serif;font-size:clamp(2rem,5vw,3.5rem);color:var(--red);letter-spacing:6px;margin-bottom:16px">✦ MAROC ✦</div><div style="font-family:Cinzel,serif;font-size:.75rem;color:var(--gold);letter-spacing:4px;margin-bottom:24px">Created with passion by</div><div style="font-family:Playfair Display,serif;font-size:clamp(1.5rem,4vw,3rem);color:var(--text);letter-spacing:3px;font-style:italic">Malak & AYA</div><div style="color:var(--text-muted);font-size:.55rem;letter-spacing:3px;margin-top:32px;text-transform:uppercase">Tap anywhere to close</div>`;
+        ov.addEventListener('click',()=>{ov.style.opacity='0';ov.style.transition='opacity .4s ease';setTimeout(()=>ov.remove(),400)});
+        document.body.appendChild(ov);
+    }lt=setTimeout(()=>lc=0,2000);
+});
+</script>
+</body>
+</html>
